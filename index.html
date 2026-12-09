@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Entrenamiento auditivo técnico de ecualización, ganancia, panorama estéreo y percepción frecuencial.">
-<title>AppTET · Entrenamiento auditivo</title>
+<title>AppTET</title>
 <style>
 :root {
   --bg:#101215; --side:#15171a; --panel:#181b1f; --low:#111417;
@@ -102,10 +102,12 @@ canvas {display:block;width:100%;height:84px}
 .ab-button.active {border-color:#755684;background:#372842;color:var(--accent)}
 .ab-letter {background:#30363c;border-radius:4px;display:grid;place-items:center;width:24px;height:24px;font:600 13px/1 var(--mono)}
 .ab-button.active .ab-letter {color:var(--accent);background:#523a60}
-.volume {display:flex;align-items:center;gap:7px;margin-left:auto;color:var(--muted);font:11px/1 var(--mono)}
+.volume-control {display:flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+.volume {display:flex;align-items:center;gap:7px;flex:none;color:var(--muted);font:11px/1 var(--mono)}
 .volume svg {width:17px;height:17px}
 .volume input {width:clamp(55px,10vw,105px);accent-color:var(--accent);cursor:pointer}
 .volume output {display:block;width:4ch;text-align:right}
+.volume-warning {max-width:32ch;padding-left:9px;border-left:2px solid var(--accent);color:#f1d4ff;font-size:12px;line-height:1.35}
 .audio-error {margin-top:8px;color:var(--bad);font-size:12px}
 .options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .option {min-width:0;background:#202329;border:1px solid #343941;border-radius:7px;text-align:left;padding:8px 10px;color:var(--text);position:relative;min-height:53px}
@@ -268,7 +270,7 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
       </button>
     </nav>
     <div class="sidebar-bottom">
-      <a id="download" class="download" href="apptet.html" download="apptet.html">
+      <a id="download" class="download" href="index.html" download="AppTET.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
         Descargar HTML
       </a>
@@ -329,11 +331,14 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
               <button type="button" class="ab-button active" data-side="a" aria-pressed="true"><span class="ab-letter">A</span><span>Referencia</span></button>
               <button type="button" class="ab-button" data-side="b" aria-pressed="false"><span class="ab-letter">B</span><span>Procesada</span></button>
             </div>
-            <label class="volume">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
-              <input type="range" id="volume" min="0" max="100" value="35" aria-label="Volumen de escucha">
-              <output id="volume-label" for="volume">35%</output>
-            </label>
+            <div class="volume-control">
+              <label class="volume">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+                <input type="range" id="volume" min="0" max="100" value="50" aria-label="Volumen de escucha">
+                <output id="volume-label" for="volume">50%</output>
+              </label>
+              <p class="volume-warning" id="volume-warning" hidden>Este nivel incluye tonos agudos. Ajusta el volumen a un nivel cómodo antes de escuchar.</p>
+            </div>
           </div>
           <p id="audio-error" class="audio-error" role="alert" hidden></p>
         </section>
@@ -456,6 +461,13 @@ function renderPiano() {
   updateOptions();
 }
 
+function toneCompensationDb(frequency) {
+  if (frequency >= 100 && frequency <= 350) return 3;
+  if (frequency >= 1000 && frequency < 2000) return -2;
+  if (frequency >= 2000 && frequency <= 5000) return -4;
+  return 0;
+}
+
 function buildToneGraph() {
   const input = audioContext.createOscillator();
   const envelope = audioContext.createGain();
@@ -463,9 +475,10 @@ function buildToneGraph() {
   const started = audioContext.currentTime;
   input.type = "sine";
   input.frequency.value = round.target;
+  const amplitude = 0.34 * gainFromDb(toneCompensationDb(round.target));
   envelope.gain.setValueAtTime(0, started);
-  envelope.gain.linearRampToValueAtTime(0.34, started + 0.025);
-  envelope.gain.setValueAtTime(0.34, started + TONE_SECONDS - 0.05);
+  envelope.gain.linearRampToValueAtTime(amplitude, started + 0.025);
+  envelope.gain.setValueAtTime(amplitude, started + TONE_SECONDS - 0.05);
   envelope.gain.linearRampToValueAtTime(0, started + TONE_SECONDS);
   master.gain.value = 0;
   input.connect(envelope).connect(master).connect(audioContext.destination);
@@ -573,7 +586,7 @@ const samples = new Map();
 const buffers = new Map();
 
 function loadProfile() {
-  const defaults = {mode: "eq", level: "basic", toneLevel: "basic", source: "music", volume: 35, sessions: {}};
+  const defaults = {mode: "tone", level: "basic", toneLevel: "basic", source: "music", volume: 50, sessions: {}};
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (!data || typeof data !== "object") return defaults;
@@ -741,6 +754,10 @@ function displayMode() {
   get("breadcrumb").textContent = content.title;
   get("mode-description").textContent = content.description;
   const isTone = mode === "tone";
+  const showVolumeWarning = isTone && (level === "advanced" || level === "professional");
+  get("volume-warning").hidden = !showVolumeWarning;
+  if (showVolumeWarning) get("volume").setAttribute("aria-describedby", "volume-warning");
+  else get("volume").removeAttribute("aria-describedby");
   get("question").textContent = isTone ? (level === "basic" ? "¿Qué nota escuchaste?" : "¿Qué frecuencia escuchaste?") : content.question;
   get("question-help").textContent = isTone ? toneInstructions[level] : content.help;
   get("audio-title").textContent = isTone ? "Escucha el tono" : "Escucha comparativa";
