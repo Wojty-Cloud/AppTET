@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Entrenamiento auditivo técnico de ecualización, ganancia y panorama estéreo.">
-<title>Entrenamiento Auditivo Técnico</title>
+<meta name="description" content="Entrenamiento auditivo técnico de ecualización, ganancia, panorama estéreo y percepción frecuencial.">
+<title>AppTET · Entrenamiento auditivo</title>
 <style>
 :root {
   --bg:#101215; --side:#15171a; --panel:#181b1f; --low:#111417;
   --line:#2b2f35; --muted:#a0a6af; --text:#f2f3f3;
-  --lime:#cbf873; --lime-dark:#273326; --bad:#ffaaa1;
+  --accent:#e0b0ff; --accent-dark:#34273e; --bad:#ffaaa1;
   --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   --ui:Inter,"Segoe UI",system-ui,sans-serif;
 }
@@ -22,38 +22,38 @@ button,select {color:inherit}
 button {cursor:pointer}
 button:disabled {cursor:default}
 a {color:inherit;text-decoration:none}
-:focus-visible {outline:2px solid var(--lime);outline-offset:3px}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .layout {min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}
 .sidebar {position:sticky;top:0;height:100dvh;background:var(--side);border-right:1px solid var(--line);padding:28px 16px 20px;display:flex;flex-direction:column}
 .brand {display:flex;align-items:center;gap:11px;margin:0 7px 48px;width:max-content;font-size:23px;font-weight:740;line-height:1;letter-spacing:-.7px}
-.brand-mark {display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--lime);color:#182212}
+.brand-mark {display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:var(--accent);color:#291736}
 .brand-mark svg {width:23px;height:23px;stroke-width:2}
-.lime {color:var(--lime)}
+.accent {color:var(--accent)}
 .brand small {display:block;margin-top:5px;color:var(--muted);font:8.5px/1.1 var(--mono);letter-spacing:.045em}
 .nav-title {margin:0 0 12px 10px;color:var(--muted);font:10px/1 var(--mono);letter-spacing:.125em}
 .nav-button {width:100%;text-align:left;display:grid;grid-template-columns:20px 1fr 5px;align-items:center;gap:11px;padding:10px;border:1px solid transparent;border-radius:8px;background:transparent;margin-bottom:6px;line-height:1.2;color:#e7e9eb;font-weight:600}
 .nav-button:hover {background:#20242a}
 .nav-button svg {color:#969da8}
 .nav-button small {display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:5px}
-.nav-button[aria-current] {color:var(--lime);background:#222b20;border-color:#354333}
-.nav-button[aria-current] svg {color:var(--lime)}
-.nav-button[aria-current] small {color:#b2bcae}
-.nav-button[aria-current] .nav-indicator {width:5px;height:5px;border-radius:50%;background:var(--lime)}
+.nav-button[aria-current] {color:var(--accent);background:#32263e;border-color:#584263}
+.nav-button[aria-current] svg {color:var(--accent)}
+.nav-button[aria-current] small {color:#c5b3ce}
+.nav-button[aria-current] .nav-indicator {width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .knob {stroke-width:2.65}
 .sidebar-bottom {margin-top:auto;border-top:1px solid var(--line);padding:14px 8px 0}
 .download {display:flex;gap:8px;align-items:center;width:max-content;font-size:12px;color:var(--text);border-radius:3px}
 .download svg {width:16px;height:16px;color:var(--muted)}
-.download:hover,.download:hover svg {color:var(--lime)}
+.download:hover,.download:hover svg {color:var(--accent)}
 .local-note {display:flex;align-items:center;gap:7px;margin-top:14px;font-size:11px;color:var(--muted)}
-.local-note i,.offline i,.scope-label i {width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;flex:none}
+.local-note i,.offline i,.scope-label i {width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:none}
 .local-note i {background:#757d85}
 .workspace {min-width:0}
 .topbar {height:62px;border-bottom:1px solid #25292e;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,4vw,64px);background:#131518}
 .crumb {color:var(--muted);font-size:12px;display:flex;gap:11px;align-items:center}
 .crumb span {color:#727985}
 .crumb strong {font-weight:600;color:#e4e6ea}
-.offline {display:flex;align-items:center;gap:7px;color:#bac4ad;background:#1c251b;border:1px solid #30402c;border-radius:24px;padding:5px 10px;font:10px/1.2 var(--mono);white-space:nowrap}
+.offline {display:flex;align-items:center;gap:7px;color:#d1badf;background:#2a2033;border:1px solid #4a3755;border-radius:24px;padding:5px 10px;font:10px/1.2 var(--mono);white-space:nowrap}
 main {max-width:1104px;margin:auto;padding:32px clamp(24px,4vw,64px) 22px}
 .page-head,.panel-head,.session-caption,.transport,.actions,.foot {display:flex;justify-content:space-between;align-items:center;gap:16px}
 .page-head {margin-bottom:24px;align-items:flex-end}
@@ -72,12 +72,12 @@ select {appearance:none;background:#202329;border:1px solid #363b42;border-radiu
 .session-caption span {color:var(--text);letter-spacing:.04em}
 .segments {display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
 .segments span {height:4px;border-radius:4px;background:#33383f}
-.segments .current {background:#718751}
-.segments .correct {background:var(--lime)}
+.segments .current {background:#9b75ad}
+.segments .correct {background:var(--accent)}
 .segments .incorrect {background:#c47970}
 .segments .skipped {background:#717783}
 .metric {border-left:1px solid var(--line);display:grid;padding:9px 16px 8px;align-content:center;gap:4px}
-.metric strong {color:var(--lime);font:600 19px/1 var(--mono)}
+.metric strong {color:var(--accent);font:600 19px/1 var(--mono)}
 .panel {padding:19px 20px 16px}
 .audio-panel {margin-bottom:16px}
 h2 {font-size:19px;line-height:1.2;letter-spacing:-.025em}
@@ -87,33 +87,33 @@ h2 {font-size:19px;line-height:1.2;letter-spacing:-.025em}
 .source-control select {padding-left:30px;font-size:12px}
 .scope {background:var(--low);margin-top:15px;border:1px solid #2a3036;border-radius:8px;overflow:hidden}
 .scope-head {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px 5px;color:var(--muted);font:10px/1.15 var(--mono);letter-spacing:.045em}
-.scope-label {display:flex;align-items:center;gap:7px;color:#b2baa9}
+.scope-label {display:flex;align-items:center;gap:7px;color:#c7b5d2}
 .scope-label i {width:5px;height:5px}
 #transport-time {white-space:nowrap;font-variant-numeric:tabular-nums}
 canvas {display:block;width:100%;height:84px}
 .timeline {display:flex;justify-content:space-between;padding:4px 12px 8px;color:#9da5af;font:9px/1.1 var(--mono)}
 .transport {justify-content:flex-start;margin-top:13px;gap:9px}
-.play {border:1px solid var(--lime);color:#1d2713;background:var(--lime);border-radius:7px;width:43px;height:42px;display:grid;place-items:center;flex:none}
-.play:hover,.primary:hover:enabled {background:#ddff9c}
+.play {border:1px solid var(--accent);color:#251433;background:var(--accent);border-radius:7px;width:43px;height:42px;display:grid;place-items:center;flex:none}
+.play:hover,.primary:hover:enabled {background:#efd3ff}
 .play svg {width:19px;height:19px;stroke:none;fill:currentColor}
 .ab {display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .ab-button {display:flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;border:1px solid #353a41;background:#1f2328;color:#d9dde2;border-radius:7px;min-height:42px;font-size:12px;font-weight:580;text-align:left}
-.ab-button:hover {border-color:#677568}
-.ab-button.active {border-color:#546844;background:#252f21;color:var(--lime)}
+.ab-button:hover {border-color:#80648f}
+.ab-button.active {border-color:#755684;background:#372842;color:var(--accent)}
 .ab-letter {background:#30363c;border-radius:4px;display:grid;place-items:center;width:24px;height:24px;font:600 13px/1 var(--mono)}
-.ab-button.active .ab-letter {color:var(--lime);background:#3c4c30}
+.ab-button.active .ab-letter {color:var(--accent);background:#523a60}
 .volume {display:flex;align-items:center;gap:7px;margin-left:auto;color:var(--muted);font:11px/1 var(--mono)}
 .volume svg {width:17px;height:17px}
-.volume input {width:clamp(55px,10vw,105px);accent-color:var(--lime);cursor:pointer}
+.volume input {width:clamp(55px,10vw,105px);accent-color:var(--accent);cursor:pointer}
 .volume output {display:block;width:4ch;text-align:right}
 .audio-error {margin-top:8px;color:var(--bad);font-size:12px}
 .options {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .option {min-width:0;background:#202329;border:1px solid #343941;border-radius:7px;text-align:left;padding:8px 10px;color:var(--text);position:relative;min-height:53px}
-.option:hover:not([aria-disabled="true"]) {background:#272d31;border-color:#738463}
-.option[aria-pressed="true"] {background:#293522;border-color:#9ec55f}
+.option:hover:not([aria-disabled="true"]) {background:#272d31;border-color:#856591}
+.option[aria-pressed="true"] {background:#3a2b47;border-color:#c897ea}
 .option strong {display:block;font:600 14px/1.1 var(--mono);letter-spacing:-.02em}
 .option small {display:block;color:var(--muted);font-size:10.5px;margin-top:4px}
-.option.is-correct {border-color:#9ec55f;background:#273322;color:var(--lime)}
+.option.is-correct {border-color:#c897ea;background:#372642;color:var(--accent)}
 .option.is-wrong {border-color:#ab665f;background:#392924;color:#ffb9b0}
 .option[aria-disabled="true"] {cursor:default}
 .option.is-correct::after,.option.is-wrong::after {position:absolute;right:8px;top:6px;font:700 13px/1 var(--ui)}
@@ -123,12 +123,12 @@ canvas {display:block;width:100%;height:84px}
 .answer-hint {color:var(--muted);font-size:11px}
 .action-buttons {display:flex;gap:8px;margin-left:auto}
 .primary,.secondary {border-radius:7px;padding:7px 12px;min-height:36px;font-size:12px;font-weight:650;white-space:nowrap}
-.primary {background:var(--lime);color:#1a2313;border:1px solid var(--lime)}
+.primary {background:var(--accent);color:#281635;border:1px solid var(--accent)}
 .primary span {margin-left:6px}
-.primary:disabled {background:#2f3929;color:#a6b09b;border-color:#3f4d37}
+.primary:disabled {background:#382e43;color:#b3a4be;border-color:#51415d}
 .secondary {background:transparent;color:#c1c7ce;border:1px solid #383e45}
 .secondary:hover {color:var(--text);background:#262a30}
-.feedback {padding:9px 10px;margin-top:11px;background:#222b21;border:1px solid #3d5136;border-radius:6px;color:#e2edda;font-size:12px}
+.feedback {padding:9px 10px;margin-top:11px;background:#32263d;border:1px solid #654d73;border-radius:6px;color:#f0e4f7;font-size:12px}
 .feedback.incorrect {background:#302322;border-color:#68433e;color:#ffd4ce}
 .feedback.skipped {background:#25282e;border-color:#414651;color:var(--text)}
 .foot {font-size:11px;color:#a0a6af;margin-top:14px}
@@ -141,7 +141,7 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
 .summary p {color:var(--muted);margin-top:8px}
 .summary-metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
 .summary-metrics div {border:1px solid var(--line);background:var(--low);border-radius:7px;padding:12px}
-.summary-metrics strong {display:block;color:var(--lime);font:600 19px var(--mono);margin-bottom:4px}
+.summary-metrics strong {display:block;color:var(--accent);font:600 19px var(--mono);margin-bottom:4px}
 .summary-metrics span {color:var(--muted);font-size:11px}
 @media (min-width:1100px) and (min-height:900px) {
   main {padding-top:39px}
@@ -211,6 +211,34 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
   .primary,.secondary {padding-left:8px;padding-right:8px}
 }
 
+.ab-shortcuts {display:inline-flex;align-items:center;gap:5px;margin-left:5px}
+.options.tone-mid {grid-template-columns:repeat(4,minmax(0,1fr))}
+.options.tone-mid .option,.options.tone-advanced .option {min-height:43px;text-align:center}
+.piano-layout:has(.piano) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;margin-top:14px}
+.piano-toolbar {grid-area:1/2;display:grid;justify-items:center;gap:6px}
+.piano-toolbar button {min-width:38px;font-size:16px}
+.piano-toolbar button:disabled {opacity:.45}
+.piano-toolbar output {color:var(--muted);min-width:73px;text-align:center;font:12px var(--mono)}
+.options.piano {display:block;position:relative;height:142px;margin:0;isolation:isolate;grid-area:1/1}
+.piano-key {position:absolute;top:0;height:100%;width:calc(100% / 7);left:calc(var(--key-index) * 100% / 7);display:flex;align-items:end;justify-content:center;padding:0 0 10px;border:1px solid #6e6278;border-radius:0 0 6px 6px;background:#f3eaf9;color:#271c30;font:600 12px var(--mono)}
+.piano-key.black {z-index:1;height:62%;width:9%;left:calc(var(--key-index) * 100% / 7 - 4.5%);background:#2a2232;color:#f9eeff;border-color:#0c0910;padding-bottom:7px}
+.piano-key:hover:not([aria-disabled="true"]) {box-shadow:inset 0 0 0 2px #9965bd}
+.piano-key:focus-visible {z-index:2;outline-color:#9d55c6;outline-offset:-4px}
+.piano-key[aria-pressed="true"],.piano-key.is-correct {background:var(--accent);color:#281635;border-color:#9869b6}
+.piano-key.is-wrong {background:#ffaaa1;color:#392322;border-color:#ab665f}
+.note-preview {display:block;min-height:37px;margin-top:10px;padding:8px 10px;background:var(--low);border:1px solid var(--line);border-radius:7px;color:var(--accent);font:13px/1.4 var(--mono)}
+.frequency-entry {display:grid;gap:6px;margin-top:14px;max-width:270px}
+.frequency-entry label {font-size:13px;color:var(--muted)}
+.frequency-entry div {display:flex;align-items:center;gap:8px}
+.frequency-entry input {min-width:0;width:100%;color:var(--text);background:var(--low);border:1px solid #51415d;border-radius:7px;padding:10px}
+.frequency-entry span {color:var(--accent);font:13px var(--mono)}
+@media(max-width:640px) {
+  .sidebar nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .options.piano {height:118px}
+  .piano-key {font-size:10px}
+  .piano-toolbar output {min-width:50px;font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -218,7 +246,7 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
   <aside class="sidebar" aria-label="Navegación">
     <a class="brand" href="./" id="home" aria-label="AppTET, ecualización">
       <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2.5-6 3.5 12 3.5-12 2.5 6h3"/></svg></span>
-      <span>App<span class="lime">TET</span><small>ENTRENAMIENTO AUDITIVO</small></span>
+      <span>App<span class="accent">TET</span><small>ENTRENAMIENTO AUDITIVO</small></span>
     </a>
     <nav id="module-nav" aria-label="Ejercicios">
       <p class="nav-title">EJERCICIOS</p>
@@ -234,9 +262,13 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M3 12h18M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg>
         <span>Panorama<small>Posición estéreo</small></span><span class="nav-indicator"></span>
       </button>
+      <button type="button" class="nav-button" data-mode="tone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3 0 2.5-7 5.5-7s4 14 7 14 2.5-7 5.5-7"/></svg>
+        <span>Percepción frecuencial<small>Identificación de tonos puros</small></span><span class="nav-indicator"></span>
+      </button>
     </nav>
     <div class="sidebar-bottom">
-      <a id="download" class="download" href="index.html" download="AppTET.html">
+      <a id="download" class="download" href="apptet.html" download="apptet.html">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
         Descargar HTML
       </a>
@@ -256,9 +288,10 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
         </div>
         <label class="difficulty"><span>DIFICULTAD</span>
           <select id="difficulty" aria-label="Dificultad">
-            <option value="basic">Inicial</option>
+            <option value="basic">Básico</option>
             <option value="mid">Intermedio</option>
             <option value="advanced">Avanzado</option>
+            <option value="professional" hidden disabled>Profesional</option>
           </select>
         </label>
       </header>
@@ -273,8 +306,8 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
       <div id="training">
         <section class="panel audio-panel" aria-labelledby="audio-title">
           <div class="panel-head">
-            <div><h2 id="audio-title">Escucha comparativa</h2><p>Alterna entre A y B para escuchar el cambio.</p></div>
-            <label class="source-control">
+            <div><h2 id="audio-title">Escucha comparativa</h2><p id="audio-description">Alterna entre A y B para escuchar el cambio.</p></div>
+            <label class="source-control" id="source-control">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg>
               <select id="source" aria-label="Fuente de audio">
                 <option value="music">Loop musical</option>
@@ -284,7 +317,7 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
             </label>
           </div>
           <div class="scope">
-            <div class="scope-head"><span class="scope-label"><i></i> FORMA DE ONDA</span><span id="transport-time">0:00.0 / 0:08.0</span></div>
+            <div class="scope-head"><span class="scope-label"><i></i> <span id="scope-type">FORMA DE ONDA</span></span><span id="transport-time">0:00.0 / 0:08.0</span></div>
             <canvas id="waveform" role="img" aria-label="Forma de onda de la señal de referencia"></canvas>
             <div id="timeline" class="timeline" aria-hidden="true"></div>
           </div>
@@ -292,7 +325,7 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
             <button type="button" id="play" class="play" aria-label="Reproducir" title="Reproducir o pausar (Espacio)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="M8 5l12 7-12 7z"/></svg>
             </button>
-            <div class="ab" aria-label="Señal de escucha">
+            <div class="ab" id="side-controls" aria-label="Señal de escucha">
               <button type="button" class="ab-button active" data-side="a" aria-pressed="true"><span class="ab-letter">A</span><span>Referencia</span></button>
               <button type="button" class="ab-button" data-side="b" aria-pressed="false"><span class="ab-letter">B</span><span>Procesada</span></button>
             </div>
@@ -308,7 +341,19 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
           <div class="panel-head question-head">
             <div><h2 id="question">¿Qué frecuencia cambió?</h2><p id="question-help">Selecciona la frecuencia central del filtro aplicado a la señal B.</p></div>
           </div>
-          <div id="options" class="options" role="group" aria-labelledby="question"></div>
+          <div class="piano-layout">
+            <div class="piano-toolbar" id="piano-toolbar" hidden>
+              <button class="secondary" type="button" id="octave-down" aria-label="Bajar una octava">−</button>
+              <output id="octave-label" aria-live="polite"></output>
+              <button class="secondary" type="button" id="octave-up" aria-label="Subir una octava">+</button>
+            </div>
+            <div id="options" class="options" role="group" aria-labelledby="question"></div>
+          </div>
+          <output id="note-preview" class="note-preview" aria-live="polite" hidden></output>
+          <div id="frequency-entry" class="frequency-entry" hidden>
+            <label for="frequency-answer">Frecuencia estimada</label>
+            <div><input id="frequency-answer" type="number" min="1" step="1" inputmode="numeric" autocomplete="off"><span>Hz</span></div>
+          </div>
           <div id="feedback" class="feedback" role="status" hidden></div>
           <div class="actions">
             <span class="answer-hint" id="answer-hint">Escucha ambas señales para confirmar.</span>
@@ -330,8 +375,8 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
         <button type="button" class="primary" id="restart">Nueva sesión <span aria-hidden="true">→</span></button>
       </section>
       <footer class="foot">
-        <span class="headphones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13h4v7H6a2 2 0 0 1-2-2zm16 0h-4v7h2a2 2 0 0 0 2-2z"/></svg> Usa auriculares y comienza con el volumen bajo.</span>
-        <span class="shortcuts"><kbd>Espacio</kbd> Reproducir <kbd>A</kbd> <kbd>B</kbd> Alternar</span>
+        <span class="headphones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13h4v7H6a2 2 0 0 1-2-2zm16 0h-4v7h2a2 2 0 0 0 2-2z"/></svg><span>Usa auriculares y comienza con el volumen bajo. Practica durante 30 minutos por sesión y descansa al menos 10 minutos después.</span></span>
+        <span class="shortcuts"><kbd>Espacio</kbd> Reproducir <span class="ab-shortcuts" id="ab-shortcuts"><kbd>A</kbd> <kbd>B</kbd> Alternar</span></span>
       </footer>
     </main>
   </div>
@@ -339,12 +384,112 @@ kbd {font:10px var(--mono);padding:2px 4px;border:1px solid #3a4048;border-radiu
 <script>
 "use strict";
 
+const NOTE_FREQUENCIES = [
+  130, 138, 146, 155, 164, 174, 184, 195, 207, 220, 233, 246,
+  261, 277, 293, 311, 329, 349, 369, 391, 415, 440, 466, 493,
+  523, 554, 587, 622, 659, 698, 739, 783, 830, 880, 932, 987
+];
+const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+const PIANO_LAYOUT = [[0, false], [1, true], [1, false], [2, true], [2, false], [3, false],
+  [4, true], [4, false], [5, true], [5, false], [6, true], [6, false]];
+const EQ_FAMILIES = [
+  [100, 200, 400, 800, 1600, 3150],
+  [125, 250, 500, 1000, 2000, 4000],
+  [160, 315, 630, 1250, 2500, 5000]
+];
+const EQ_FREQUENCIES = EQ_FAMILIES[0].flatMap((_, row) => EQ_FAMILIES.map(column => column[row]));
+const TONE_SECONDS = 1.6;
+const toneInstructions = {
+  basic: "Elige una nota en el piano. Usa − y + para cambiar de octava.",
+  mid: "Selecciona la frecuencia que escuchaste entre las doce opciones.",
+  advanced: "Identifica la frecuencia entre las tres columnas de bandas de ecualización.",
+  professional: "Escribe la frecuencia exacta que estimas haber escuchado, en Hz."
+};
+let pianoOctave = 4;
+
+function toneRound(level, previous) {
+  const pick = values => {
+    const candidates = values.filter(value => value !== previous);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  };
+  if (level === "advanced") {
+    const start = 3 * Math.floor(Math.random() * 3);
+    const options = EQ_FREQUENCIES.slice(start, start + 12);
+    return {target: pick(options), options};
+  }
+  const target = pick(level === "professional" ? EQ_FREQUENCIES : NOTE_FREQUENCIES);
+  if (level !== "mid") return {target};
+  const distractors = NOTE_FREQUENCIES.filter(value => value !== target);
+  const options = [target];
+  while (options.length < 12) {
+    const index = Math.floor(Math.random() * distractors.length);
+    options.push(distractors.splice(index, 1)[0]);
+  }
+  for (let index = options.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [options[index], options[other]] = [options[other], options[index]];
+  }
+  return {target, options};
+}
+
+function noteName(frequency) {
+  const index = NOTE_FREQUENCIES.indexOf(frequency);
+  return NOTE_NAMES[index % 12] + (3 + Math.floor(index / 12));
+}
+
+function renderPiano() {
+  const first = (pianoOctave - 3) * 12;
+  const keys = NOTE_FREQUENCIES.slice(first, first + 12).map((value, index) => {
+    const [position, isBlack] = PIANO_LAYOUT[index];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "piano-key" + (isBlack ? " black" : "");
+    button.dataset.value = value;
+    button.style.setProperty("--key-index", position);
+    button.textContent = noteName(value);
+    return button;
+  });
+  get("options").replaceChildren(...keys);
+  get("octave-label").textContent = "C" + pianoOctave + " – B" + pianoOctave;
+  get("octave-down").disabled = pianoOctave <= 3;
+  get("octave-up").disabled = pianoOctave >= 5;
+  updateOptions();
+}
+
+function buildToneGraph() {
+  const input = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  const master = audioContext.createGain();
+  const started = audioContext.currentTime;
+  input.type = "sine";
+  input.frequency.value = round.target;
+  envelope.gain.setValueAtTime(0, started);
+  envelope.gain.linearRampToValueAtTime(0.34, started + 0.025);
+  envelope.gain.setValueAtTime(0.34, started + TONE_SECONDS - 0.05);
+  envelope.gain.linearRampToValueAtTime(0, started + TONE_SECONDS);
+  master.gain.value = 0;
+  input.connect(envelope).connect(master).connect(audioContext.destination);
+  const graph = {input, master, started, offset: 0, duration: TONE_SECONDS};
+  input.onended = () => {
+    input.disconnect();
+    envelope.disconnect();
+    master.disconnect();
+    if (audioGraph !== graph) return;
+    audioGraph = null;
+    offset = 0;
+    cancelAnimationFrame(animationFrame);
+    renderTransport();
+    drawWave();
+  };
+  return graph;
+}
+
 const ROUND_COUNT = 10;
 const SAMPLE_RATE = 32000;
 const LOOP_SECONDS = 8;
 const TAU = 2 * Math.PI;
-const STORE_KEY = "ApTET.v1";
-const levels = ["basic", "mid", "advanced"];
+const STORE_KEY = "earlab.v1";
+const levels = ["basic", "mid", "advanced", "professional"];
 const sources = ["music", "pink", "drums"];
 const bands = {
   63: ["63 Hz", "Subgraves", "Escucha el peso profundo del bombo y el bajo."],
@@ -359,6 +504,11 @@ const bands = {
   10000: ["10 kHz", "Agudos", "Sigue el brillo del hi-hat y la textura fina del ruido."]
 };
 const modes = {
+  tone: {
+    title: "Percepción frecuencial",
+    description: "Escucha un tono puro e identifica su nota o su frecuencia.",
+    values: {basic: NOTE_FREQUENCIES, mid: NOTE_FREQUENCIES, advanced: EQ_FREQUENCIES, professional: EQ_FREQUENCIES}
+  },
   eq: {
     title: "Ecualización",
     description: "Reconoce qué banda de frecuencia cambia entre dos señales.",
@@ -404,7 +554,7 @@ const numberFormat = new Intl.NumberFormat("es-MX", {maximumFractionDigits: 1});
 let storageWorks = true;
 const profile = loadProfile();
 let mode = profile.mode;
-let level = profile.level;
+let level = mode === "tone" ? profile.toneLevel : profile.level;
 let source = profile.source;
 let selectedSide = "a";
 let round;
@@ -423,17 +573,19 @@ const samples = new Map();
 const buffers = new Map();
 
 function loadProfile() {
-  const defaults = {mode: "eq", level: "basic", source: "music", volume: 35, sessions: {}};
+  const defaults = {mode: "eq", level: "basic", toneLevel: "basic", source: "music", volume: 35, sessions: {}};
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (!data || typeof data !== "object") return defaults;
     if (Object.hasOwn(modes, data.mode)) defaults.mode = data.mode;
-    if (levels.includes(data.level)) defaults.level = data.level;
+    if (levels.slice(0, 3).includes(data.level)) defaults.level = data.level;
+    if (levels.includes(data.toneLevel)) defaults.toneLevel = data.toneLevel;
     if (sources.includes(data.source)) defaults.source = data.source;
     if (Number.isFinite(data.volume)) defaults.volume = Math.max(0, Math.min(100, Math.round(data.volume)));
     for (const currentMode of Object.keys(modes)) {
       for (const currentLevel of levels) {
         const key = currentMode + ":" + currentLevel;
+        if (!modes[currentMode].values[currentLevel]) continue;
         const saved = data.sessions?.[key];
         if (!saved || !Array.isArray(saved.results)) continue;
         const results = saved.results.slice(0, ROUND_COUNT).filter(value => ["correct", "incorrect", "skipped"].includes(value));
@@ -474,6 +626,10 @@ function optionLabel(value) {
 }
 
 function chooseRound() {
+  if (mode === "tone") {
+    round = toneRound(level, session().last);
+    return;
+  }
   const options = modes[mode].values[level];
   const candidates = options.filter(value => value !== session().last);
   const target = candidates[Math.floor(Math.random() * candidates.length)];
@@ -503,8 +659,23 @@ function updateProgress() {
 }
 
 function drawOptions() {
-  const buttons = modes[mode].values[level].map(value => {
-    const [title, detail] = optionLabel(value);
+  const options = get("options");
+  options.className = "options";
+  if (mode === "tone") {
+    if (level === "basic") {
+      options.classList.add("piano");
+      renderPiano();
+      return;
+    }
+    if (level === "professional") {
+      options.replaceChildren();
+      return;
+    }
+    options.classList.add("tone-" + level);
+  }
+  const values = mode === "tone" ? round.options : modes[mode].values[level];
+  const buttons = values.map(value => {
+    const [title, detail] = mode === "tone" ? [value + " Hz"] : optionLabel(value);
     const button = document.createElement("button");
     const emphasis = document.createElement("strong");
     const subtitle = document.createElement("small");
@@ -513,8 +684,11 @@ function drawOptions() {
     button.dataset.value = value;
     button.setAttribute("aria-pressed", "false");
     emphasis.textContent = title;
-    subtitle.textContent = detail;
-    button.append(emphasis, subtitle);
+    button.append(emphasis);
+    if (detail) {
+      subtitle.textContent = detail;
+      button.append(subtitle);
+    }
     return button;
   });
   get("options").replaceChildren(...buttons);
@@ -530,13 +704,17 @@ function updateOptions() {
   }
 }
 
+function hasListened() {
+  return mode === "tone" ? heard.has("tone") : heard.size === 2;
+}
+
 function updateActions() {
   const confirm = get("confirm");
   get("skip").hidden = Boolean(result);
   get("answer-hint").textContent = result ? "" :
-    heard.size < 2 ? "Escucha ambas señales para confirmar." :
-    choice === null ? "Selecciona una respuesta." : "";
-  confirm.disabled = !result && (choice === null || heard.size < 2);
+    !hasListened() ? (mode === "tone" ? "Reproduce el tono para confirmar." : "Escucha ambas señales para confirmar.") :
+    choice === null ? (mode === "tone" && level === "professional" ? "Escribe un número entero positivo." : "Selecciona una respuesta.") : "";
+  confirm.disabled = !result && (choice === null || !hasListened());
   const label = result ?
     session().results.length === ROUND_COUNT ? "Ver resultados" : "Siguiente ronda" : "Confirmar";
   confirm.firstChild.textContent = label + " ";
@@ -562,9 +740,18 @@ function displayMode() {
   get("mode-title").textContent = content.title;
   get("breadcrumb").textContent = content.title;
   get("mode-description").textContent = content.description;
-  get("question").textContent = content.question;
-  get("question-help").textContent = content.help;
+  const isTone = mode === "tone";
+  get("question").textContent = isTone ? (level === "basic" ? "¿Qué nota escuchaste?" : "¿Qué frecuencia escuchaste?") : content.question;
+  get("question-help").textContent = isTone ? toneInstructions[level] : content.help;
+  get("audio-title").textContent = isTone ? "Escucha el tono" : "Escucha comparativa";
+  get("audio-description").textContent = isTone ? "Repite el tono las veces que necesites." : "Alterna entre A y B para escuchar el cambio.";
+  get("scope-type").textContent = isTone ? "ENVOLVENTE DEL TONO" : "FORMA DE ONDA";
+  canvas.setAttribute("aria-label", isTone ? "Envolvente de amplitud del tono" : "Forma de onda de la señal de referencia");
+  for (const id of ["source-control", "side-controls", "ab-shortcuts"]) get(id).hidden = isTone;
+  const professional = get("difficulty").querySelector('option[value="professional"]');
+  professional.hidden = professional.disabled = !isTone;
   get("difficulty").value = level;
+  drawTimeline(isTone);
   if (session().results.length === ROUND_COUNT) showSummary(false);
   else newRound();
 }
@@ -579,6 +766,12 @@ function newRound() {
   selectedSide = "a";
   heard = new Set();
   get("feedback").hidden = true;
+  get("audio-error").hidden = true;
+  get("piano-toolbar").hidden = get("note-preview").hidden = mode !== "tone" || level !== "basic";
+  get("note-preview").textContent = "Selecciona una tecla para ver su frecuencia.";
+  get("frequency-entry").hidden = mode !== "tone" || level !== "professional";
+  get("frequency-answer").value = "";
+  get("frequency-answer").readOnly = false;
   chooseRound();
   drawOptions();
   updateProgress();
@@ -588,7 +781,7 @@ function newRound() {
 }
 
 function submit(skipped) {
-  if (result || summaryVisible || (!skipped && (choice === null || heard.size < 2))) return;
+  if (result || summaryVisible || (!skipped && (choice === null || !hasListened()))) return;
   result = skipped ? "skipped" : choice === round.target ? "correct" : "incorrect";
   const record = session();
   record.results.push(result);
@@ -596,9 +789,13 @@ function submit(skipped) {
   record.best = Math.max(record.best, consecutiveCorrect(record.results));
   saveProfile();
 
-  const [answer, category, tip] = optionLabel(round.target);
+  const [answer, category, tip] = mode === "tone" ? [] : optionLabel(round.target);
   let detail;
-  if (mode === "eq") {
+  if (mode === "tone") {
+    const label = level === "basic" ? noteName(round.target) + " · " : "";
+    detail = "El tono era " + label + round.target + " Hz.";
+    get("frequency-answer").readOnly = true;
+  } else if (mode === "eq") {
     detail = "En B se aplicó " + signedDb(round.eqGain) + " a " + answer + " (Q " + numberFormat.format(round.q) + "). " + tip;
   } else if (mode === "gain") {
     detail = "La señal B tiene un cambio de " + answer + " respecto a A.";
@@ -780,7 +977,8 @@ function buildGraph() {
 
 function position() {
   if (!audioGraph) return offset;
-  return (audioGraph.offset + Math.max(0, audioContext.currentTime - audioGraph.started)) % LOOP_SECONDS;
+  const elapsed = audioGraph.offset + Math.max(0, audioContext.currentTime - audioGraph.started);
+  return audioGraph.duration ? Math.min(elapsed, audioGraph.duration) : elapsed % LOOP_SECONDS;
 }
 
 async function startPlayback() {
@@ -794,11 +992,17 @@ async function startPlayback() {
     audioContext ??= new Context();
     if (audioContext.state !== "running") await audioContext.resume();
     if (version !== requestVersion || summaryVisible) return;
-    const graph = buildGraph();
-    graph.input.start(graph.started, offset);
+    const isTone = mode === "tone";
+    const graph = isTone ? buildToneGraph() : buildGraph();
+    if (isTone) {
+      graph.input.start(graph.started);
+      graph.input.stop(graph.started + graph.duration);
+    } else {
+      graph.input.start(graph.started, offset);
+    }
     graph.master.gain.setTargetAtTime(outputGain(), graph.started, 0.006);
     audioGraph = graph;
-    heard.add(selectedSide);
+    heard.add(isTone ? "tone" : selectedSide);
     updateActions();
     renderTransport();
     animateWave();
@@ -815,7 +1019,7 @@ async function startPlayback() {
 function stopPlayback(reset) {
   requestVersion++;
   audioPending = false;
-  offset = reset ? 0 : position();
+  offset = reset || mode === "tone" ? 0 : position();
   if (audioGraph) {
     const now = audioContext.currentTime;
     audioGraph.master.gain.cancelScheduledValues(now);
@@ -829,7 +1033,7 @@ function stopPlayback(reset) {
 }
 
 function selectSide(side) {
-  if (summaryVisible) return;
+  if (summaryVisible || mode === "tone") return;
   selectedSide = side;
   renderTransport();
   if (!audioGraph) {
@@ -866,9 +1070,14 @@ function resizeWave() {
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   wave.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const data = getSamples(source);
+  const data = mode === "tone" ? null : getSamples(source);
   const count = Math.max(1, Math.floor((width - 24) / 3.5));
   waveformBars = Array.from({length: count}, (_, bar) => {
+    if (!data) {
+      const time = (bar + 0.5) * TONE_SECONDS / count;
+      const amplitude = 0.28 * Math.min(1, time / 0.025, (TONE_SECONDS - time) / 0.05);
+      return [-amplitude, amplitude];
+    }
     const start = Math.floor(bar * data.length / count);
     const stop = Math.floor((bar + 1) * data.length / count);
     let low = 0;
@@ -891,14 +1100,17 @@ function drawWave() {
   const usable = width - 2 * inset;
   const mid = height / 2;
   const time = position();
-  const cursor = inset + usable * time / LOOP_SECONDS;
+  const isTone = mode === "tone";
+  const duration = isTone ? TONE_SECONDS : LOOP_SECONDS;
+  const cursor = inset + usable * time / duration;
 
   wave.clearRect(0, 0, width, height);
   wave.lineWidth = 1;
   wave.strokeStyle = "#252d31";
   wave.beginPath();
-  for (let tick = 0; tick <= LOOP_SECONDS; tick++) {
-    const x = inset + (usable * tick / LOOP_SECONDS);
+  const divisions = isTone ? 4 : LOOP_SECONDS;
+  for (let tick = 0; tick <= divisions; tick++) {
+    const x = inset + (usable * tick / divisions);
     wave.moveTo(x, 0);
     wave.lineTo(x, height);
   }
@@ -909,9 +1121,9 @@ function drawWave() {
   wave.stroke();
 
   const gradient = wave.createLinearGradient(0, 0, 0, height);
-  gradient.addColorStop(0, "#b9e861");
-  gradient.addColorStop(0.5, "#7eb34e");
-  gradient.addColorStop(1, "#b9e861");
+  gradient.addColorStop(0, "#e0b0ff");
+  gradient.addColorStop(0.5, "#a874ca");
+  gradient.addColorStop(1, "#e0b0ff");
   wave.strokeStyle = gradient;
   wave.lineWidth = 1.35;
   wave.beginPath();
@@ -922,10 +1134,10 @@ function drawWave() {
   });
   wave.stroke();
   if (audioGraph || time > 0) {
-    wave.fillStyle = "#d9ff9a";
+    wave.fillStyle = "#f1d4ff";
     wave.fillRect(cursor, 0, 1, height);
   }
-  const label = formatTime(time) + " / " + formatTime(LOOP_SECONDS);
+  const label = formatTime(time) + " / " + formatTime(duration);
   const transportTime = get("transport-time");
   if (transportTime.textContent !== label) transportTime.textContent = label;
 }
@@ -948,6 +1160,7 @@ function setMode(next) {
   if (mode === next) return;
   mode = next;
   profile.mode = next;
+  level = next === "tone" ? profile.toneLevel : profile.level;
   saveProfile();
   displayMode();
 }
@@ -961,7 +1174,8 @@ get("home").addEventListener("click", event => {
 });
 get("difficulty").addEventListener("change", event => {
   level = event.currentTarget.value;
-  profile.level = level;
+  if (mode === "tone") profile.toneLevel = level;
+  else profile.level = level;
   saveProfile();
   displayMode();
 });
@@ -984,8 +1198,24 @@ get("options").addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button || result) return;
   choice = Number(button.dataset.value);
+  if (mode === "tone" && level === "basic") get("note-preview").textContent = noteName(choice) + " · " + choice + " Hz";
   updateOptions();
   updateActions();
+});
+for (const [id, change] of [["octave-down", -1], ["octave-up", 1]]) {
+  get(id).addEventListener("click", () => {
+    pianoOctave = Math.max(3, Math.min(5, pianoOctave + change));
+    renderPiano();
+    if (get(id).disabled) get(change < 0 ? "octave-up" : "octave-down").focus();
+  });
+}
+get("frequency-answer").addEventListener("input", event => {
+  const value = event.currentTarget.valueAsNumber;
+  choice = Number.isSafeInteger(value) && value > 0 ? value : null;
+  updateActions();
+});
+get("frequency-answer").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !result && !get("confirm").disabled) submit(false);
 });
 get("confirm").addEventListener("click", () => {
   if (!result) submit(false);
@@ -1009,7 +1239,7 @@ document.addEventListener("keydown", event => {
   if (event.code === "Space" && !target.closest("button,a")) {
     event.preventDefault();
     togglePlayback();
-  } else if (event.key.toLowerCase() === "a" || event.key.toLowerCase() === "b") {
+  } else if (mode !== "tone" && ["a", "b"].includes(event.key.toLowerCase())) {
     event.preventDefault();
     selectSide(event.key.toLowerCase());
   }
@@ -1020,11 +1250,14 @@ else window.addEventListener("resize", resizeWave);
 if (location.protocol === "file:") get("download").href = location.href;
 get("source").value = source;
 get("volume").value = profile.volume;
-get("timeline").replaceChildren(...[0, 2, 4, 6, 8].map(value => {
-  const tick = document.createElement("span");
-  tick.textContent = "0:0" + value;
-  return tick;
-}));
+function drawTimeline(isTone) {
+  const ticks = isTone ? [0, 0.4, 0.8, 1.2, 1.6] : [0, 2, 4, 6, 8];
+  get("timeline").replaceChildren(...ticks.map(value => {
+    const tick = document.createElement("span");
+    tick.textContent = isTone ? numberFormat.format(value) + " s" : "0:0" + value;
+    return tick;
+  }));
+}
 updateVolume();
 saveProfile();
 displayMode();
